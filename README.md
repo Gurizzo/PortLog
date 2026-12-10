@@ -6,7 +6,19 @@ Aplicación web para una empresa ficticia de logística portuaria, **PortLog**, 
 
 Es la **primera entrega del obligatorio de Programación 3** de la Escuela de Tecnología de la Facultad de Ingeniería de la **Universidad ORT Uruguay**. Se hizo entre el 05/04/2020 y el 26/05/2020 (según la historia de git), con **ADO.NET** como acceso a datos. La segunda entrega, con Entity Framework, está en [PortLogV2](https://github.com/Gurizzo/PortLogV2).
 
-El análisis está en [`Documentacion.pdf`](Documentacion.pdf) (requisitos funcionales y casos de uso) y el diagrama de clases en [`Diagrama_obligatorio.asta`](Diagrama_obligatorio.asta) (se abre con Astah).
+El diagrama de clases UML está en [`Diagrama_obligatorio.asta`](Diagrama_obligatorio.asta) (se abre con Astah).
+
+### Requisitos del análisis
+
+El análisis del obligatorio definía siete requisitos funcionales, que son los que implementa la app:
+
+1. Login con cédula y contraseña, entrando con un rol ya cargado.
+2. Alta de usuarios (solo `admin`): cédula válida y contraseña de al menos 6 caracteres con una mayúscula, una minúscula y un número.
+3. Listado de productos, para cualquier usuario con sesión iniciada.
+4. Cierre de sesión.
+5. Generación de archivos de texto delimitados con `#` (solo `admin`). Por eso la app no deja usar `#` en la cédula ni en la contraseña.
+6. Previsión de ganancia (solo `admin`): se elige un cliente y se calcula la ganancia esperada con sus importaciones activas.
+7. Ingreso de una importación (solo `almacen`): desde la lista de productos, con cantidad, fecha estimada de salida y país de destino.
 
 ### Qué hace la app
 
@@ -34,7 +46,7 @@ El análisis está en [`Documentacion.pdf`](Documentacion.pdf) (requisitos funci
 - **Modelo de datos relacional**: tablas, claves primarias, claves foráneas, restricciones `UNIQUE` y datos de prueba en [`creacion de tablas.sql`](creacion%20de%20tablas.sql).
 - **Listas desplegables** con `SelectListItem` (países en `ImportacionController.Paises`, roles en `LoginController.Roles`).
 - **Escritura de archivos** con `StreamWriter` y `Path.Combine` (`LoginController.crearArchivo*`).
-- **Análisis y diseño**: requisitos funcionales, casos de uso y diagrama UML (`Documentacion.pdf`, `Diagrama_obligatorio.asta`).
+- **Análisis y diseño**: requisitos funcionales (resumidos arriba) y diagrama de clases UML (`Diagrama_obligatorio.asta`).
 
 ## Stack
 
@@ -54,7 +66,6 @@ PortLog.sln
 ├── Dominio/                Clases de negocio, interfaces de repositorio, repositorios ADO.NET y Persistente.cs
 ├── PortLog/                Proyecto de consola de la plantilla inicial (vacío)
 ├── creacion de tablas.sql  Crea la base PortLog, las tablas y carga datos de prueba
-├── Documentacion.pdf       Documento de análisis
 └── Diagrama_obligatorio.asta  Diagrama UML (Astah)
 ```
 
