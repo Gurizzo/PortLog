@@ -2,6 +2,41 @@
 
 Aplicación web para una empresa ficticia de logística portuaria, **PortLog**, que almacena mercadería de sus clientes y da soporte a los procesos de importación. Permite iniciar sesión con distintos roles, dar de alta usuarios, ver el stock de productos, registrar importaciones, calcular una previsión de ganancia por cliente y exportar los datos a archivos de texto.
 
+## Demo
+
+Las dos demos hacen el mismo recorrido con datos inventados: el usuario de almacén entra, ve el stock y registra una importación, y después el admin ve la lista de clientes y la previsión de ganancia.
+
+### Con IA (versión actual, `master`)
+
+![Demo de PortLog, versión con IA](docs/demo.gif)
+
+### Sin IA (código original de 2020)
+
+![Demo de PortLog, versión sin IA](docs/demo-sin-ia.gif)
+
+Las dos se ven y se usan igual: los cambios hechos con IA son actualizaciones de librerías y documentación, no de funcionalidad (ver [Código original (sin IA)](#código-original-sin-ia)).
+
+### Descargar y probar
+
+En [Releases](https://github.com/Gurizzo/PortLog/releases) hay un `.zip` por versión con el sitio ya compilado (web MVC y servicios WCF), el script de la base y un `LEEME.txt`:
+
+- **`v1.0.0`**: la versión actual, con IA.
+- **`sin-ia`**: el código original, sin IA.
+
+### Levantarla con SQL Server LocalDB
+
+Necesita Windows con IIS Express y SQL Server Express LocalDB (vienen con Visual Studio).
+
+1. Crear la base con datos inventados ([`docs/demo-db/portlog-demo.sql`](docs/demo-db/portlog-demo.sql)):
+   ```powershell
+   sqlcmd -S "(localdb)\MSSQLLocalDB" -i docs\demo-db\portlog-demo.sql
+   ```
+2. Apuntar la cadena de conexión `con` de `MVC/Web.config` y `Servicio/Web.config` a LocalDB: `Data Source=(localdb)\MSSQLLocalDB; Initial Catalog=PortLog; Integrated Security=SSPI;`. En los `.zip` de los Releases ya viene así.
+3. Levantar `Servicio` en el puerto 56442 y `MVC` en el 50663 (desde Visual Studio, o con IIS Express como explica el `LEEME.txt` del `.zip`).
+4. Entrar a `http://localhost:50663/Login/Login` con un usuario de prueba:
+   - admin: cédula `1111111`, contraseña `Admin123`
+   - almacén: cédula `2222222`, contraseña `Almacen123`
+
 ## Contexto
 
 Es la **primera entrega del obligatorio de Programación 3** de la Escuela de Tecnología de la Facultad de Ingeniería de la **Universidad ORT Uruguay**. Se hizo entre el 05/04/2020 y el 26/05/2020 (según la historia de git), con **ADO.NET** como acceso a datos. La segunda entrega, con Entity Framework, está en [PortLogV2](https://github.com/Gurizzo/PortLogV2).
@@ -66,6 +101,7 @@ PortLog.sln
 ├── Dominio/                Clases de negocio, interfaces de repositorio, repositorios ADO.NET y Persistente.cs
 ├── PortLog/                Proyecto de consola de la plantilla inicial (vacío)
 ├── creacion de tablas.sql  Crea la base PortLog, las tablas y carga datos de prueba
+├── docs/                   GIF de las demos y docs/demo-db/portlog-demo.sql (base con datos inventados)
 └── Diagrama_obligatorio.asta  Diagrama UML (Astah)
 ```
 
@@ -80,7 +116,8 @@ Necesita **Windows**, **Visual Studio** con la carga de trabajo "Desarrollo web 
 
 ### Limitaciones
 
-- Sin SQL Server Express y sin el proyecto `Servicio` corriendo, solo funcionan las páginas que no consultan datos (inicio y formulario de login con su validación).
+- Para probarla sin SQL Server Express, se puede usar LocalDB (ver [Demo](#demo)).
+- Sin base de datos y sin el proyecto `Servicio` corriendo, solo funcionan las páginas que no consultan datos (inicio y formulario de login con su validación).
 - Es un trabajo de facultad de 2020: las contraseñas se guardan en texto plano, la autorización se resuelve a mano con `Session["Rol"]` y varias operaciones de los repositorios quedaron sin implementar (`NotImplementedException`). No está pensada para usarse en producción.
 - Las fechas del script SQL usan formato `dd/mm/aaaa`, así que dependen del idioma configurado en SQL Server.
 
@@ -95,6 +132,9 @@ La rama [`codigo-sin-ia-legacy`](https://github.com/Gurizzo/PortLog/tree/codigo-
 La rama por defecto (`master`) tiene cambios hechos **con ayuda de IA desde el 10/12/2026**:
 
 - Actualización de dependencias por alertas de seguridad de Dependabot: Bootstrap 3.3.7 → 3.4.1, jQuery 3.3.1 → 3.7.1, jQuery Validation 1.17.0 → 1.21.0 y Newtonsoft.Json 11.0.1 → 13.0.4, sin cambios en las vistas.
-- Este README.
+- Este README, las demos en GIF y la base de demostración con datos inventados (`docs/`).
+- Se quitó `Documentacion.pdf` por tener datos personales.
+
+El código original está publicado como el Release **`sin-ia`**, y la versión actual como **`v1.0.0`**.
 
 Para ver solo lo que hice yo, mirá esa rama o compará las dos: [`codigo-sin-ia-legacy...master`](https://github.com/Gurizzo/PortLog/compare/codigo-sin-ia-legacy...master).
