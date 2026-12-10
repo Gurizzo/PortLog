@@ -90,7 +90,7 @@ Necesita **Windows**, **Visual Studio** con la carga de trabajo "Desarrollo web 
 
 ## Código original (sin IA)
 
-La rama [`codigo-sin-ia-legacy`](https://github.com/Gurizzo/PortLog/tree/codigo-sin-ia-legacy) tiene el código **tal como lo escribí yo en 2020, sin IA**. Apunta al commit `bdbd171`, el último hecho a mano.
+La rama [`codigo-sin-ia-legacy`](https://github.com/Gurizzo/PortLog/tree/codigo-sin-ia-legacy) tiene el código **tal como lo escribí yo en 2020, sin IA**. Parte del commit `bdbd171`, el último hecho a mano, y después tiene un único commit que quita `Documentacion.pdf` por tener datos personales. Ese commit no toca código.
 
 La rama por defecto (`master`) tiene cambios hechos **con ayuda de IA desde el 10/12/2026**:
 
